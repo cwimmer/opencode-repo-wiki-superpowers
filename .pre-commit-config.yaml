@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: check-added-large-files
       - id: check-merge-conflict
@@ -11,24 +11,24 @@ repos:
       - id: trailing-whitespace
 
   - repo: https://github.com/adrienverge/yamllint
-    rev: v1.35.1
+    rev: v1.38.0
     hooks:
       - id: yamllint
         args: ['--strict', '--config-data={extends: relaxed, rules: {line-length: disable}}']
 
   - repo: https://github.com/rhysd/actionlint
-    rev: v1.7.7
+    rev: v1.7.12
     hooks:
       - id: actionlint
 
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.23.0
+    rev: v0.23.2
     hooks:
       - id: markdownlint-cli2
         args: ['--fix']  # auto-add blank lines around headings/lists/fences
 
   - repo: https://github.com/eslint/eslint
-    rev: v9.15.0
+    rev: v10.8.1
     hooks:
       - id: eslint
         files: \.(js|mjs|cjs)$

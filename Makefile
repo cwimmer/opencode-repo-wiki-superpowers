@@ -1,4 +1,4 @@
-.PHONY: postCreateCommand test
+.PHONY: postCreateCommand test upgrade-hooks
 
 postCreateCommand:
 	@echo "Running post create command"
@@ -8,3 +8,8 @@ postCreateCommand:
 
 test:
 	$(MAKE) -C plugins test
+
+upgrade-hooks:
+	@echo "Running pre-commit autoupdate"
+	pre-commit autoupdate
+	@echo "Pre-commit hooks updated"
