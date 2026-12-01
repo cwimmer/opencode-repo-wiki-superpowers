@@ -3,6 +3,9 @@ name: Catalog version
 on:
   push:
     branches: ['**']
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize]
 
 permissions:
   contents: read
@@ -10,7 +13,7 @@ permissions:
 jobs:
   check-version:
     # A new or deleted branch has no pair of branch tips to compare.
-    if: ${{ !github.event.created && !github.event.deleted }}
+    if: ${{ github.event_name == 'pull_request' || (!github.event.created && !github.event.deleted) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -18,11 +21,16 @@ jobs:
           fetch-depth: 0
       - name: Require a version bump when published files change
         env:
+          EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
           AFTER: ${{ github.event.after }}
         run: |
-          # A force push can leave the old tip outside the fetched history.
-          if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+          if [[ "$EVENT" == pull_request ]]; then
+            # Checkout uses GitHub's proposed merge commit on pull_request.
+            AFTER=$(git rev-parse HEAD)
+            BEFORE=$(git rev-parse "$AFTER^1")
+          elif ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            # A force push can leave the old tip outside the fetched history.
             git fetch --no-tags origin "$BEFORE"
           fi
           node scripts/check-catalog-version.mjs "$BEFORE" "$AFTER"

@@ -14,10 +14,17 @@ migration instructions in both docs, and the absence
 of double-bracket wiki links in the skill and wiki. It requires no network,
 OpenCode runtime, or model.
 
-The catalog version workflow runs on pushes to existing branches. It
-compares the old and new tips and fails if published files or the catalog
-file list changed without a higher version. The Bun suite exercises the
-same checker against temporary Git repositories.
+The catalog workflow runs on pushes to existing branches and on pull requests
+targeting `main` when opened, reopened, or updated. Pushes compare the old
+and new tips; pull requests compare the base (the merge commit's first parent)
+with GitHub's proposed merge. This includes changes already present when a
+pull request opens.
+
+The checker validates the candidate file list against its Git tree, including
+on first publication. It rejects missing, unlisted, or duplicate paths and
+version rollbacks. Changes to published content or paths require a higher
+version. The Bun suite exercises the same checker against temporary Git
+histories, including failing and corrected proposed merge results.
 
 `pre-commit run --all-files` is a separate hygiene check. Hook configuration
 includes Markdown linting, YAML checks, ESLint, and other repo-wide checks.
@@ -48,9 +55,9 @@ from disposable projects, separate from the local suite and public URL check.
 - `Makefile` — `make test` runs the Bun suite.
 - `tests/repo-wiki-superpowers.test.js` — package, references, install docs, and Markdown checks.
 - `skills/.curated/index.json` — HTTP catalog manifest validated by the suite.
-- `.github/workflows/catalog-version.yml` — push trigger and revision selection.
+- `.github/workflows/catalog-version.yml` — push and pull request triggers and revision selection.
 - `scripts/check-catalog-version.mjs` — version comparison.
-- `tests/check-catalog-version.test.js` — Git-based regression tests.
+- `tests/check-catalog-version.test.js` — Git-based regression tests for catalog integrity and PR merge results.
 - `.pre-commit-config.yaml` — separate hygiene hook definitions.
 - `eslint.config.mjs` — Bun test lint scope.
 - `docs/superpowers/plans/2026-12-01-standalone-agent-skill.md` — fresh install and migration scenarios.

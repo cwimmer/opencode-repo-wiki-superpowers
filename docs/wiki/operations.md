@@ -24,9 +24,12 @@ installs Bun with `make postCreateCommand`. Maintainers can refresh hook
 versions using `make upgrade-hooks`.
 
 The release consists of the catalog `index.json` and the skill directory on
-this repository's `main` branch. Increment the catalog version when skill
-files change, as required by `AGENTS.md` and checked on pushes to existing
-branches. After publication, smoke-test the documented HTTPS install.
+this repository's `main` branch. List every tracked skill file exactly once
+and increment the positive integer version string when published files change.
+Never decrease the version; changes outside the published skill can keep it
+unchanged. The catalog check validates the candidate on pushes to existing
+branches and on pull requests targeting `main`. After publication, smoke-test
+the documented HTTPS install.
 See [testing](testing.md) for the local checks.
 
 ## Source map
@@ -34,7 +37,7 @@ See [testing](testing.md) for the local checks.
 - `docs/INSTALL.md` — catalog configuration, restart, migration, and upgrade.
 - `skills/.curated/index.json` — catalog version and file list.
 - `AGENTS.md` — maintainer and coding-agent rules for version bumps.
-- `.github/workflows/catalog-version.yml` — push-time version check.
+- `.github/workflows/catalog-version.yml` — push and pull request catalog check.
 - `README.md` — developer and pre-commit instructions.
 - `Makefile` — Bun setup, tests, and hook upgrade targets.
 - `.pre-commit-config.yaml` — repository hygiene checks.

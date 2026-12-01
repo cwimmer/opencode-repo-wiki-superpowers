@@ -11,7 +11,7 @@ confidence: high
 | --- | --- |
 | `skills/.curated/index.json` | OpenCode HTTP catalog, listing one versioned skill and its files. |
 | `AGENTS.md` | Maintainer and coding-agent instructions for the skill lifecycle. |
-| `.github/workflows/catalog-version.yml`, `scripts/check-catalog-version.mjs` | Require version bumps when published files change. |
+| `.github/workflows/catalog-version.yml`, `scripts/check-catalog-version.mjs` | Validate catalog contents and enforce version rules on pushes and pull requests. |
 | `skills/.curated/repo-wiki-superpowers/SKILL.md` | The single published skill; both workflows are inline. |
 | `skills/.curated/repo-wiki-superpowers/references/` | Wiki schema, page templates, audit checklist, and design proposal sections. |
 | `README.md`, `docs/INSTALL.md` | Skill discovery, installation, use, upgrade, and migration. |
@@ -28,7 +28,7 @@ See [architecture](architecture.md), [testing](testing.md), and
 
 - `skills/.curated/index.json` — catalog manifest.
 - `AGENTS.md` — rules for updating published files.
-- `.github/workflows/catalog-version.yml` — version check on push.
+- `.github/workflows/catalog-version.yml` — catalog check on pushes and pull requests targeting `main`.
 - `scripts/check-catalog-version.mjs` — catalog and Git comparison.
 - `skills/.curated/repo-wiki-superpowers/SKILL.md` — public entry point and linked references.
 - `README.md` — introduction and developer entry points.
