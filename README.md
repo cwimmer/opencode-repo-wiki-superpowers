@@ -1,37 +1,48 @@
 # repo-wiki-superpowers
 
-An OpenCode plugin that integrates the **Karpathy LLM Wiki** documentation
-workflow with **obra/superpowers**.
+One Agent Skill for a **Karpathy-style repository wiki** and **wiki-aware
+Superpowers brainstorming**.
 
-It ships two skills:
-
-- **`llm-wiki`** — build, query, and audit a repo documentation wiki under
-  `docs/wiki/` (each page cites its source files).
-- **`wiki-context`** — make a Superpowers *brainstorming* session use that wiki
-  as memory, grounded back to source.
+- **Maintain the wiki** — initialize, update, query, and audit `docs/wiki/`.
+- **Use wiki context** — consult the wiki before Superpowers asks design
+  questions, and verify what it says against code and tests.
 
 > The wiki gives Brainstorming memory; the source-map rule keeps it honest.
 
 ## Install
 
-See [docs/INSTALL.md](docs/INSTALL.md). Short version — add to each repo's
-`opencode.json`:
+Follow the [install guide](docs/INSTALL.md) to copy the
+[GitHub skill directory](https://github.com/cwimmer/opencode-repo-wiki-superpowers/tree/main/skills/.curated/repo-wiki-superpowers)
+with its references into your OpenCode v2 project's
+`.opencode/skills/repo-wiki-superpowers/`. To upgrade, replace that directory
+from the revision you want and restart OpenCode.
 
-```jsonc
-{
-  "plugin": [
-    "superpowers@git+https://github.com/obra/superpowers.git",
-    "repo-wiki-superpowers@git+https://github.com/cwimmer/opencode-repo-wiki-superpowers.git#v0.1.0"
-  ]
-}
+Migrating from v1? Remove
+`repo-wiki-superpowers@git+https://github.com/cwimmer/opencode-repo-wiki-superpowers.git#v0.1.0`
+from your plugin list (or remove the entry with your pinned revision). See
+the [migration steps](docs/INSTALL.md#migrate-from-the-v1-plugin) for legacy
+skill cleanup. Keep your existing `docs/wiki/`.
+
+## Use
+
+For wiki maintenance:
+
+```text
+@repo-wiki-superpowers Audit this repository's docs/wiki/.
+```
+
+For brainstorming with Superpowers installed:
+
+```text
+Use the Superpowers brainstorming skill for this task.
+Use @repo-wiki-superpowers for wiki context before asking design questions.
 ```
 
 ## Develop
 
-- `make test` — run the plugin test suite (bun is installed by
-  `make postCreateCommand`).
-- Skills live in `skills/`; the plugin is `plugins/repo-wiki-superpowers.js`.
-- Design spec: `docs/superpowers/specs/2026-07-07-repo-wiki-superpowers-design.md`.
+- `make test` validates the skill package and install documentation (install
+  Bun with `make postCreateCommand`).
+- [Standalone skill design](docs/superpowers/specs/2026-12-01-standalone-agent-skill-design.md).
 
 ### Pre-commit hooks (optional)
 
@@ -48,8 +59,3 @@ Hooks then run automatically on `git commit`. To run against the whole tree:
 `pre-commit run --all-files`. The `DavidAnson.vscode-markdownlint` and
 `dbaeumer.vscode-eslint` extensions are pre-installed in the devcontainer so
 editor and pre-commit stay aligned.
-
-`docs/INSTALL.md` is unchanged for content (it documents consumer install,
-not developer ergonomics); markdownlint-cli2 may add blank lines around
-headings/lists there on a future run, which is mechanical and unrelated to
-the install spec.

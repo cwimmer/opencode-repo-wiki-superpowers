@@ -7,7 +7,7 @@ postCreateCommand:
 	@echo "Post create command completed"
 
 test:
-	$(MAKE) -C plugins test
+	bun test tests/
 
 upgrade-hooks:
 	@echo "Running pre-commit autoupdate"

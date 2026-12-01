@@ -4,23 +4,11 @@ export default [
       ecmaVersion: 2024,
       sourceType: "module",
       globals: {
-        // Node.js + Bun globals actually used by plugins/
-        process: "readonly",
-        Buffer: "readonly",
-        __dirname: "readonly",
-        __filename: "readonly",
-        console: "readonly",
-        setTimeout: "readonly",
-        clearTimeout: "readonly",
-        setInterval: "readonly",
-        clearInterval: "readonly",
-        // Bun test globals used in plugins/*.test.js
-        describe: "readonly",
-        test: "readonly",
-        expect: "readonly"
+        Bun: "readonly",
+        URL: "readonly"
       }
     },
-    files: ["plugins/**/*.js", ".opencode/plugins/**/*.js"],
+    files: ["tests/**/*.js"],
     rules: {
       // Curated subset of eslint:recommended (flat config). Bug-finders
       // only; no stylistic rules. @eslint/js intentionally not imported

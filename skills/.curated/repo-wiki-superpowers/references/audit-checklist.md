@@ -8,9 +8,10 @@ do not silently rewrite.
    the README index.
 3. **Missing pages** — `[link](path)` references to pages that do not exist.
 4. **Stale claims** — statements the current source no longer supports.
-5. **Code-drift** — for each page, compare the git history / mtimes of the files
-   in its `## Source map` against the page's `updated:` date; flag pages whose
-   sources changed later.
+5. **Code-drift** — compare the Git history and working-tree changes of the
+   repository files in each `## Source map` against the page's `updated:`
+   date and claims. Flag later changes or mismatches. For external material,
+   check the citation and note anything you cannot verify.
 6. **Index integrity** — every page appears in `README.md`; no dead index entries.
 7. **Frontmatter** — every content page has `title`, `type`, `updated`,
    `confidence`, plus `## Source map` and `## Confidence / gaps`.

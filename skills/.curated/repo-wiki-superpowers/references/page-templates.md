@@ -1,4 +1,4 @@
-# Page templates
+# Wiki page templates
 
 Copy the matching template. Fill every section. Keep Source map and
 Confidence / gaps honest.

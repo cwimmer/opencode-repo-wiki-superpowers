@@ -1,4 +1,4 @@
-# Proposal sections (paste into the design)
+# Wiki context in a design proposal
 
 ## Wiki context used
 

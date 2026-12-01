@@ -49,4 +49,6 @@ Every content page ends with:
   path from the current page to the target). Do NOT use wiki-link syntax
   (double square brackets around a page name) — it does not render in VS
   Code's built-in Markdown reader.
-- Source references: always a repo-relative path in the Source map.
+- List repository files by repo-relative path in the Source map. For material
+  without a repo-relative path, cite its URL or identify the supplied material
+  on the page. Note any limits on verifying it under Confidence / gaps.
