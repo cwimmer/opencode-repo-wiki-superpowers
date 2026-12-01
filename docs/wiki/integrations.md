@@ -9,10 +9,10 @@ confidence: high
 
 ## OpenCode v2
 
-The documented install copies the full skill directory into
-`.opencode/skills/repo-wiki-superpowers/`. Native discovery exposes the ID
-`repo-wiki-superpowers`; agents load linked files relative to the installed
-skill. See [operations](operations.md) for upgrades and migration.
+Add the HTTP catalog base URL to `skills` in `opencode.json`. OpenCode reads
+`index.json` at that URL and downloads the listed files. The catalog exposes
+the ID `repo-wiki-superpowers`; agents load linked files relative to the
+downloaded skill. See [operations](operations.md) for upgrades and migration.
 
 ## Superpowers
 
@@ -35,6 +35,7 @@ The OpenAI catalog is a layout reference; the install source is this repo.
 
 ## Source map
 
+- `skills/.curated/index.json` — HTTP catalog manifest.
 - `docs/INSTALL.md` — discovery, GitHub source, upstream setup, and invocation.
 - `skills/.curated/repo-wiki-superpowers/SKILL.md` — how wiki context composes with brainstorming.
 - `skills/.curated/repo-wiki-superpowers/references/proposal-sections.md` — design sections.

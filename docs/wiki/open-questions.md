@@ -7,11 +7,9 @@ confidence: medium
 
 # Open Questions
 
-- **Public install after publication.** The GitHub install link points to
-  `main`. Repeat the fresh install from that URL once the standalone directory
-  is on `main`; candidate checkout testing does not verify publication.
-  The migration wiki refresh describes the candidate tree; newly added source
-  paths gain Git history when the change is committed.
+- **Public install after publication.** The HTTP catalog URL points to
+  GitHub's raw `main` branch. Repeat the fresh install from that URL when the
+  catalog is on the remote branch; local testing does not verify publication.
 - **Automatic selection.** The description advertises both workflows, but
   the documented `@repo-wiki-superpowers` prompts are the explicit invocation
   path. How consistently agents pick it without a mention depends on the model
@@ -23,6 +21,7 @@ for the verification scope.
 ## Source map
 
 - `docs/INSTALL.md` — public link and explicit workflow prompts.
+- `skills/.curated/index.json` — catalog version and file list.
 - `skills/.curated/repo-wiki-superpowers/SKILL.md` — advertised description and workflow chooser.
 - `tests/repo-wiki-superpowers.test.js` — automated checks do not invoke a model.
 

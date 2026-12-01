@@ -1,0 +1,15 @@
+{
+  "skills": [
+    {
+      "name": "repo-wiki-superpowers",
+      "version": "1",
+      "files": [
+        "SKILL.md",
+        "references/audit-checklist.md",
+        "references/page-templates.md",
+        "references/proposal-sections.md",
+        "references/wiki-schema.md"
+      ]
+    }
+  ]
+}

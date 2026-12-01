@@ -5,10 +5,11 @@ export default [
       sourceType: "module",
       globals: {
         Bun: "readonly",
-        URL: "readonly"
+        URL: "readonly",
+        console: "readonly"
       }
     },
-    files: ["tests/**/*.js"],
+    files: ["tests/**/*.js", "scripts/**/*.mjs"],
     rules: {
       // Curated subset of eslint:recommended (flat config). Bug-finders
       // only; no stylistic rules. @eslint/js intentionally not imported

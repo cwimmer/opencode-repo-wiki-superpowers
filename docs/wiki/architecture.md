@@ -7,8 +7,8 @@ confidence: high
 
 # Architecture
 
-OpenCode v2 discovers the `repo-wiki-superpowers` Agent Skill from the
-consuming project's `.opencode/skills/`. The skill is Markdown with YAML
+OpenCode v2 reads the HTTP catalog configured in the consuming project's
+`skills` array and downloads the listed files. The skill is Markdown with YAML
 frontmatter and four bundled references. The agent runs the workflows against
 the consuming repository using the host's normal tools.
 
@@ -34,6 +34,7 @@ published files and [integrations](integrations.md) for discovery and prompts.
 
 ## Source map
 
+- `skills/.curated/index.json` — catalog entry and download list.
 - `skills/.curated/repo-wiki-superpowers/SKILL.md` — workflow chooser and procedures.
 - `skills/.curated/repo-wiki-superpowers/references/wiki-schema.md` — wiki format and citations.
 - `skills/.curated/repo-wiki-superpowers/references/page-templates.md` — index and content templates.

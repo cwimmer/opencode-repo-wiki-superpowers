@@ -11,11 +11,21 @@ Superpowers brainstorming**.
 
 ## Install
 
-Follow the [install guide](docs/INSTALL.md) to copy the
-[GitHub skill directory](https://github.com/cwimmer/opencode-repo-wiki-superpowers/tree/main/skills/.curated/repo-wiki-superpowers)
-with its references into your OpenCode v2 project's
-`.opencode/skills/repo-wiki-superpowers/`. To upgrade, replace that directory
-from the revision you want and restart OpenCode.
+Add the HTTP catalog to the top-level `skills` array in your OpenCode v2
+project's `opencode.json`, then restart OpenCode:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": [
+    "https://raw.githubusercontent.com/cwimmer/opencode-repo-wiki-superpowers/main/skills/.curated/"
+  ]
+}
+```
+
+OpenCode downloads the [skill and references](https://github.com/cwimmer/opencode-repo-wiki-superpowers/tree/main/skills/.curated/repo-wiki-superpowers)
+listed in the catalog. See the [install guide](docs/INSTALL.md#upgrade) for
+version pinning and upgrades.
 
 Migrating from v1? Remove
 `repo-wiki-superpowers@git+https://github.com/cwimmer/opencode-repo-wiki-superpowers.git#v0.1.0`

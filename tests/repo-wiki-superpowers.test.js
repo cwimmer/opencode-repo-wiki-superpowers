@@ -8,6 +8,7 @@ const skillName = "repo-wiki-superpowers";
 const skillDir = `skills/.curated/${skillName}`;
 const entryPath = `${skillDir}/SKILL.md`;
 const repoUrl = "https://github.com/cwimmer/opencode-repo-wiki-superpowers";
+const catalogUrl = "https://raw.githubusercontent.com/cwimmer/opencode-repo-wiki-superpowers/main/skills/.curated/";
 const legacyPlugin = `${skillName}@git+${repoUrl}.git#v0.1.0`;
 const read = (file) => readFileSync(join(root, file), "utf8");
 
@@ -50,11 +51,26 @@ test("links all bundled references from the entry point", () => {
   }
 });
 
+test("HTTP catalog lists the single skill and all its files", () => {
+  expect(markdownFiles("skills/.curated")).toContain(entryPath);
+  expect(readdirSync(join(root, "skills/.curated"))).toContain("index.json");
+  const { skills } = JSON.parse(read("skills/.curated/index.json"));
+  expect(skills).toHaveLength(1);
+  const [{ name, version, files }] = skills;
+  expect(name).toBe(skillName);
+  expect(typeof version).toBe("string");
+  expect(version).toMatch(/^[1-9]\d*$/);
+  expect([...files].sort()).toEqual(markdownFiles(skillDir)
+    .map((file) => relative(skillDir, file).split(sep).join("/")).sort());
+});
+
 for (const file of ["README.md", "docs/INSTALL.md"]) {
   test(`${file} documents installation and migration`, () => {
     const doc = read(file);
     expect(doc).toContain(`${repoUrl}/tree/main/${skillDir}`);
-    expect(doc).toContain(`.opencode/skills/${skillName}/`);
+    const config = doc.match(/```json\n([\s\S]*?)\n```/);
+    expect(config).not.toBeNull();
+    expect(JSON.parse(config[1]).skills).toEqual([catalogUrl]);
     expect(doc).toContain(legacyPlugin);
     expect(doc).toMatch(/\bremov(e|ing)\b/i);
     expect(doc).toMatch(/\bupgrad(e|es|ing)\b/i);

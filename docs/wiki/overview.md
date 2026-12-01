@@ -14,8 +14,8 @@ confidence: high
 - **Use wiki context** — give Superpowers brainstorming repository memory
   before questions are asked. Verify wiki claims against code and tests.
 
-The [install guide](../INSTALL.md) copies the published skill directory and
-its references into the consuming OpenCode v2 project. Wiki maintenance can
+The [install guide](../INSTALL.md) adds the HTTP catalog to the consuming
+OpenCode v2 project so OpenCode fetches the skill and references. Wiki maintenance can
 run without Superpowers. For brainstorming setup, see
 [integrations](integrations.md).
 

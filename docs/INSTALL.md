@@ -1,42 +1,33 @@
 # Install `repo-wiki-superpowers`
 
-Install the [skill directory on GitHub](https://github.com/cwimmer/opencode-repo-wiki-superpowers/tree/main/skills/.curated/repo-wiki-superpowers). One skill maintains `docs/wiki/` and brings it into Superpowers brainstorming.
+Install `repo-wiki-superpowers` through OpenCode v2's [remote HTTP catalog support](https://opencode.ai/docs/skills/#catalogs). The catalog serves one [skill directory](https://github.com/cwimmer/opencode-repo-wiki-superpowers/tree/main/skills/.curated/repo-wiki-superpowers) with both workflows and their references.
 
 ## Install in an OpenCode v2 project
 
-From the consuming project's root, run the following in a POSIX shell. This
-installs the current `main` branch over HTTPS. To pin a tag or commit, uncomment
-the checkout line and replace `<tag-or-commit>` before running it.
+In the consuming project's `opencode.json` (or `opencode.jsonc`), add the
+catalog base URL to the top-level `skills` array. If the array already exists,
+append the URL and keep the other entries.
 
-```sh
-(
-  set -eu
-  tmp=$(mktemp -d)
-  trap 'rm -rf "$tmp"' EXIT
-  git clone --branch main https://github.com/cwimmer/opencode-repo-wiki-superpowers.git "$tmp/repo"
-  source_repo="$tmp/repo"
-  # git -C "$source_repo" checkout --detach '<tag-or-commit>'
-  src="$source_repo/skills/.curated/repo-wiki-superpowers"
-  dest=".opencode/skills/repo-wiki-superpowers"
-  test -f "$src/SKILL.md"
-  test -d "$src/references"
-  mkdir -p .opencode/skills
-  rm -rf "$dest"
-  cp -R "$src" "$dest"
-)
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": [
+    "https://raw.githubusercontent.com/cwimmer/opencode-repo-wiki-superpowers/main/skills/.curated/"
+  ]
+}
 ```
 
-Restart OpenCode (restart its background server too if in use). OpenCode
-[discovers](https://opencode.ai/docs/skills/#discovery)
-`.opencode/skills/repo-wiki-superpowers/` automatically. Look for
-`repo-wiki-superpowers` in the skill picker. The references live next to
-`SKILL.md` in the copied directory. Repeat the install per project as needed.
+Restart OpenCode (including its background server, if in use). OpenCode fetches
+`index.json` from the base URL and downloads the skill and its references.
+Use the base URL shown above, with the trailing slash. Then invoke
+`@repo-wiki-superpowers` as shown below.
 
 ## Upgrade
 
-Run the same install steps with the newer revision, then restart OpenCode.
-The commands replace only the installed `repo-wiki-superpowers` directory.
-Existing `docs/wiki/` files are unaffected.
+For the `main` URL, restart OpenCode to pick up a newer catalog version. To
+pin the catalog, replace `main` in the URL with a tag or commit that contains
+`skills/.curated/index.json`. To upgrade a pinned install, change the ref in
+the URL and restart. Existing `docs/wiki/` files are unaffected.
 
 ## Migrate from the v1 plugin
 
@@ -47,8 +38,10 @@ Existing `docs/wiki/` files are unaffected.
    consult their migration instructions as needed for v2. Remove a local
    `.opencode/plugins/repo-wiki-superpowers.js` loader if you copied one.
 2. Remove any manually installed `llm-wiki` and `wiki-context` folders from
-   project or global skill directories. Keep `docs/wiki/` as it is.
-3. Install the new directory as above, restart OpenCode, and verify that
+   project or global skill directories. If you previously copied
+   `repo-wiki-superpowers` into `.opencode/skills/`, remove that copy too.
+   Keep `docs/wiki/` as it is.
+3. Add the catalog URL as above, restart OpenCode, and verify that
    `repo-wiki-superpowers` is discoverable and the two old IDs are absent.
 4. Update prompts and `AGENTS.md` references to use the new ID.
 
@@ -77,6 +70,8 @@ To make this a project default, add to `AGENTS.md`:
 
 ## Local development
 
-To test a candidate checkout, omit the `git clone` line and set `source_repo`
-to the absolute path of that checkout. Run the rest of the install block from
-a separate consuming project. In the publishing checkout, run `make test`.
+To test a candidate catalog, serve `skills/.curated/` over HTTP and use its
+base URL in a separate consuming project's `skills` array. Keep `index.json`
+and the skill directory at the same level. Increment the catalog entry's
+`version` when its published files change so OpenCode refreshes its cache.
+Run `make test` in the publishing checkout.

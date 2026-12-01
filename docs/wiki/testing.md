@@ -9,14 +9,25 @@ confidence: high
 
 Run `make test` from the repository root. The Bun suite checks exactly one
 published `SKILL.md`, valid and matching frontmatter, four linked nonempty
-references, install and migration instructions in both docs, and the absence
+references, the HTTP catalog file list and documented `skills` settings,
+migration instructions in both docs, and the absence
 of double-bracket wiki links in the skill and wiki. It requires no network,
 OpenCode runtime, or model.
+
+The catalog version workflow runs on pushes to existing branches. It
+compares the old and new tips and fails if published files or the catalog
+file list changed without a higher version. The Bun suite exercises the
+same checker against temporary Git repositories.
 
 `pre-commit run --all-files` is a separate hygiene check. Hook configuration
 includes Markdown linting, YAML checks, ESLint, and other repo-wide checks.
 
 ## Runtime verification
+
+An isolated OpenCode v2.4.3 project configured with a locally served HTTP
+catalog fetched `index.json`, `SKILL.md`, and all four references. The native
+skill tool loaded the catalog skill and the agent read its audit checklist
+from the cache. This does not verify the public GitHub URL.
 
 Use separate OpenCode v2 projects for a fresh install and migration. Verify
 that the installed skill loads both workflows and can read its bundled
@@ -25,7 +36,7 @@ with source. The manual migration scenario checks that the legacy ID is removed,
 the existing wiki survives unchanged, and an update leaves unrelated pages
 and source files alone. The local suite does not run these runtime scenarios.
 
-Candidate checks on OpenCode v2.4.3 exercised initialization, query, report-only
+Earlier directory-install checks on OpenCode v2.4.3 exercised initialization, query, report-only
 audit, and brainstorming with and without a wiki. Migration preserved the wiki
 byte for byte. A subsequent update changed `architecture.md`; the unrelated
 `open-questions.md`, `src/`, and `tests/` matched their pre-migration snapshots.
@@ -36,6 +47,10 @@ from disposable projects, separate from the local suite and public URL check.
 
 - `Makefile` — `make test` runs the Bun suite.
 - `tests/repo-wiki-superpowers.test.js` — package, references, install docs, and Markdown checks.
+- `skills/.curated/index.json` — HTTP catalog manifest validated by the suite.
+- `.github/workflows/catalog-version.yml` — push trigger and revision selection.
+- `scripts/check-catalog-version.mjs` — version comparison.
+- `tests/check-catalog-version.test.js` — Git-based regression tests.
 - `.pre-commit-config.yaml` — separate hygiene hook definitions.
 - `eslint.config.mjs` — Bun test lint scope.
 - `docs/superpowers/plans/2026-12-01-standalone-agent-skill.md` — fresh install and migration scenarios.

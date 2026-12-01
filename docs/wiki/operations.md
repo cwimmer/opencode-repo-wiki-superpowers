@@ -9,28 +9,32 @@ confidence: high
 
 ## Install, upgrade, and migrate
 
-Follow the [install guide](../INSTALL.md) from the consuming project. Copy
-the entire skill from GitHub into `.opencode/skills/repo-wiki-superpowers/`
-and restart OpenCode. Upgrade by replacing that directory from the desired
-revision. During migration, remove the old repo-wiki plugin entry and any
-manually installed legacy skills. Preserve `docs/wiki/` and unrelated config.
+Follow the [install guide](../INSTALL.md) to add the catalog base URL to the
+consuming project's `skills` array and restart OpenCode. The catalog version
+controls cache refresh; pinned installs change the ref in the URL to upgrade.
+During migration, remove the old repo-wiki plugin entry and any manually
+installed copies of the skills. Preserve `docs/wiki/` and unrelated config.
 
 ## Develop and publish
 
-There is no build step. For local testing, use the candidate checkout as
-the install source in a separate project. Run `make test` for the Bun suite
+There is no build step. For local testing, serve `skills/.curated/` over HTTP
+and configure its base URL in a separate project. Run `make test` for the Bun suite
 and `pre-commit run --all-files` for repository hygiene. The devcontainer
 installs Bun with `make postCreateCommand`. Maintainers can refresh hook
 versions using `make upgrade-hooks`.
 
-The release artifact is the skill directory on this repository's `main`
-branch. After publication, smoke-test the documented HTTPS install; consumers
-can select a tag or commit to pin the skill. See [testing](testing.md) for
-the local checks.
+The release consists of the catalog `index.json` and the skill directory on
+this repository's `main` branch. Increment the catalog version when skill
+files change, as required by `AGENTS.md` and checked on pushes to existing
+branches. After publication, smoke-test the documented HTTPS install.
+See [testing](testing.md) for the local checks.
 
 ## Source map
 
-- `docs/INSTALL.md` — copy, restart, migration, upgrade, and local install steps.
+- `docs/INSTALL.md` — catalog configuration, restart, migration, and upgrade.
+- `skills/.curated/index.json` — catalog version and file list.
+- `AGENTS.md` — maintainer and coding-agent rules for version bumps.
+- `.github/workflows/catalog-version.yml` — push-time version check.
 - `README.md` — developer and pre-commit instructions.
 - `Makefile` — Bun setup, tests, and hook upgrade targets.
 - `.pre-commit-config.yaml` — repository hygiene checks.
@@ -38,5 +42,5 @@ the local checks.
 
 ## Confidence / gaps
 
-- Solid: install and upgrade are project-local directory operations.
+- Solid: the install uses OpenCode's HTTP catalog configuration.
 - Uncertain / to verify: public URL install after publication.
